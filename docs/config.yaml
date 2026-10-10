@@ -228,6 +228,10 @@ sniffer:
   ## 对嗅探结果进行跳过
   # skip-domain:
   #   - Mijia Cloud
+  ## 若嗅探结果命中此列表，则无视 override-destination（全局及 sniffer.sniff 协议级）配置，
+  ## 强制使用嗅探结果作为实际访问，优先级低于 skip-domain
+  # force-override-domain:
+  #   - +.example.com
   # 需要嗅探协议
   # 已废弃，若 sniffer.sniff 配置则此项无效
   sniffing:
@@ -1304,6 +1308,7 @@ proxies: # socks5
     # ip-stack:
     #   mode: auto # options: auto, mips, gvisor; auto uses mihomo IP stack (MIPS), gvisor needs compiled with -tags with_gvisor
     #   congestion-controller: cubic # TCP congestion controller: cubic, reno, bbr, or bbr3; ignored by gVisor
+    #   silent: false # 本 fork 新增：为 true 时 MIPS 栈不回应隧道对端发来的扫描（不回 ICMP/ICMPv6、IGMP，不对非本端发起的连接回 TCP RST），本端发起的 TCP/UDP/ping 不受影响；默认 false；gVisor 下忽略
     # 一个出站代理的标识。当值不为空时，将使用指定的 proxy 发出连接
     # dialer-proxy: "ss1"
     # remote-dns-resolve: true # 强制 dns 远程解析，默认值为 false
@@ -1504,6 +1509,7 @@ proxies: # socks5
     # ip-stack:
     #   mode: auto # options: auto, mips, gvisor; auto uses mihomo IP stack (MIPS), gvisor needs compiled with -tags with_gvisor
     #   congestion-controller: cubic # TCP congestion controller: cubic, reno, bbr, or bbr3; ignored by gVisor
+    #   silent: false # 本 fork 新增：同 wireguard 的 ip-stack.silent
     # 一个出站代理的标识。当值不为空时，将使用指定的 proxy 发出连接
     # dialer-proxy: "ss1"
     # remote-dns-resolve: true # 强制 dns 远程解析，默认值为 false

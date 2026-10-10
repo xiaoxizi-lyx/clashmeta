@@ -146,6 +146,7 @@ type AmneziaWGOption struct {
 type IPStackOption struct {
 	Mode                 string `proxy:"mode,omitempty"`
 	CongestionController string `proxy:"congestion-controller,omitempty"`
+	Silent               bool   `proxy:"silent,omitempty"` // fork-only, see ipstack_silent.go
 }
 
 func (o *IPStackOption) normalize() {
@@ -543,7 +544,7 @@ func (w *WireGuard) init0(ctx context.Context) (err error) {
 		return err
 	}
 
-	stack, err := newIPStack(w.option.IPStack, w.localPrefixes, uint32(w.option.MTU))
+	stack, err := forkNewIPStack(w.option.IPStack, w.localPrefixes, uint32(w.option.MTU)) // fork-only: newIPStack + ip-stack.silent, see ipstack_silent.go
 	if err != nil {
 		w.initErr = E.Cause(err, "create WireGuard stack")
 		return w.initErr

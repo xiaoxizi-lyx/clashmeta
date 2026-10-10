@@ -103,6 +103,7 @@ func (u *CoreUpdater) Update(currentExePath string, channel string, force bool) 
 			versionURL = versionReleaseURL
 		}
 	}
+	baseURL, versionURL = forkUpdateURL(baseURL, versionURL) // fork-only, see fork_update.go
 
 	latestVersion, err := u.getLatestVersion(versionURL)
 	if err != nil {
@@ -125,6 +126,7 @@ func (u *CoreUpdater) Update(currentExePath string, channel string, force bool) 
 
 	// ---- prepare ----
 	mihomoBaseName := u.CoreBaseName()
+	mihomoBaseName = forkCoreBaseName(mihomoBaseName) // fork-only, see fork_update.go
 	packageName := mihomoBaseName + "-" + latestVersion
 	if runtime.GOOS == "windows" {
 		packageName = packageName + ".zip"
@@ -137,6 +139,7 @@ func (u *CoreUpdater) Update(currentExePath string, channel string, force bool) 
 	workDir := filepath.Dir(currentExePath)
 	backupDir := filepath.Join(workDir, "meta-backup")
 	updateDir := filepath.Join(workDir, "meta-update")
+	backupDir, updateDir = forkUpdateDirs(backupDir, updateDir) // fork-only, see fork_update.go
 	packagePath := filepath.Join(updateDir, packageName)
 	//log.Infoln(packagePath)
 
